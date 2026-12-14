@@ -1,0 +1,73 @@
+thresholds: start > 40°, finish < 30°, partial if top < 80°, rushed if speed > 115°/s
+  curl_normal.csv [A]: 2759 samples, 27.6 s, 100.0 Hz, 0 gaps
+
+curl_normal: 10 reps
+ rep  start s  top deg  ROM deg  up s  down s  total s  speed deg/s  flags
+   1     0.85     65.7     65.1  1.02    0.52     1.54           66  PARTIAL
+   2     3.67     81.5     74.5  0.72    0.75     1.47           86  ok
+   3     6.39     82.2     72.6  0.96    0.99     1.95           64  ok
+   4     9.17     84.4     63.2  0.76    0.78     1.54           77  ok
+   5    11.56     86.8     68.2  0.79    0.84     1.63           77  ok
+   6    14.07     88.3     70.1  0.83    0.82     1.65           78  ok
+   7    16.75     90.6     73.1  0.90    0.82     1.72           78  ok
+   8    19.38     87.7     72.5  0.74    0.65     1.39           94  ok
+   9    21.69     85.1     75.1  0.71    0.70     1.41           93  ok
+  10    24.25     89.6     78.2  0.88    0.77     1.65           84  ok
+ mean ROM 71.3 deg, mean rep time 1.59 s, mean speed 80 deg/s
+ ROM first 3 reps 70.7 deg -> last 3 reps 75.3 deg (+4.5)
+  curl_slow.csv [A]: 4377 samples, 43.8 s, 100.0 Hz, 0 gaps
+
+curl_slow: 10 reps
+ rep  start s  top deg  ROM deg  up s  down s  total s  speed deg/s  flags
+   1     1.06     88.8     88.6  1.35    0.87     2.22           67  ok
+   2     4.34    101.4    100.1  2.03    1.21     3.24           53  ok
+   3     8.92     99.7     87.6  1.17    1.15     2.32           68  ok
+   4    12.91     93.8     84.7  1.58    1.05     2.63           57  ok
+   5    17.31     94.9     85.9  2.03    1.09     3.12           48  ok
+   6    21.97     93.2     86.2  1.82    1.20     3.02           50  ok
+   7    26.28     98.5     96.9  1.81    1.11     2.92           57  ok
+   8    30.63    102.8    102.6  1.79    1.09     2.88           61  ok
+   9    34.87     99.6     95.8  1.72    0.96     2.68           62  ok
+  10    39.11    100.6     98.3  1.77    0.97     2.74           62  ok
+ mean ROM 92.6 deg, mean rep time 2.78 s, mean speed 58 deg/s
+ ROM first 3 reps 92.1 deg -> last 3 reps 98.9 deg (+6.8)
+  curl_fast.csv [A]: 2027 samples, 20.3 s, 100.0 Hz, 0 gaps
+  11 reps detected; keeping the first 10, ignoring rep(s) 11
+
+curl_fast: 10 reps
+ rep  start s  top deg  ROM deg  up s  down s  total s  speed deg/s  flags
+   1     1.29     84.9     84.0  0.70    0.40     1.10          127  RUSHED
+   2     2.94     86.9     80.0  0.58    0.43     1.01          136  RUSHED
+   3     4.65     82.6     77.7  0.59    0.40     0.99          132  RUSHED
+   4     6.29     88.0     86.3  0.61    0.44     1.05          138  RUSHED
+   5     7.92     82.5     79.2  0.54    0.38     0.92          144  RUSHED
+   6     9.43     83.6     79.0  0.52    0.47     0.99          134  RUSHED
+   7    10.97     88.5     81.5  0.59    0.46     1.05          134  RUSHED
+   8    12.62     91.0     85.6  0.56    0.48     1.04          141  RUSHED
+   9    14.28     87.3     82.3  0.58    0.47     1.05          133  RUSHED
+  10    15.97     87.8     79.6  0.62    0.44     1.06          130  RUSHED
+ mean ROM 81.5 deg, mean rep time 1.03 s, mean speed 135 deg/s
+ ROM first 3 reps 80.6 deg -> last 3 reps 82.5 deg (+1.9)
+  curl_partial.csv [A]: 2538 samples, 25.4 s, 100.0 Hz, 0 gaps
+
+curl_partial: 10 reps
+ rep  start s  top deg  ROM deg  up s  down s  total s  speed deg/s  flags
+   1     0.59     47.2     46.7  0.59    0.31     0.90           72  PARTIAL
+   2     2.90     53.0     51.7  0.59    0.55     1.14           66  PARTIAL
+   3     5.47     69.4     65.4  0.59    0.63     1.22           86  PARTIAL
+   4     7.85     72.3     71.4  0.81    0.58     1.39           82  PARTIAL
+   5    10.30     73.4     70.9  0.62    0.64     1.26           91  PARTIAL
+   6    12.56     76.4     74.4  0.67    0.58     1.25           97  PARTIAL
+   7    14.85     61.5     59.3  0.63    0.48     1.11           82  PARTIAL
+   8    17.19     70.1     67.5  0.70    0.55     1.25           86  PARTIAL
+   9    19.65     64.2     59.1  0.67    0.49     1.16           80  PARTIAL
+  10    22.06     64.1     58.7  0.74    0.46     1.20           78  PARTIAL
+ mean ROM 62.5 deg, mean rep time 1.19 s, mean speed 82 deg/s
+ ROM first 3 reps 54.6 deg -> last 3 reps 61.7 deg (+7.1)
+
+Validation summary
+ file                   expected detected  partial  rushed
+ curl_normal                  10       10        1       0
+ curl_slow                    10       10        0       0
+ curl_fast                    10       10        0      10
+ curl_partial                 10       10       10       0
