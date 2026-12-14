@@ -2,6 +2,25 @@
 
 Real-time rehab exercise monitor using two IM948 IMUs on macOS (Python 3.9+).
 
+## Get the files (macOS)
+
+```
+git clone https://github.com/vidhiiijainn/IMU_Rehab_Monitor.git ~/Downloads/rehab_monitor
+```
+
+(Or on GitHub: **Code → Download ZIP**, unzip, and rename the folder to `rehab_monitor` inside Downloads.) Then follow **Install** and **One-time setup** below.
+
+## Folders
+
+| Folder | What's in it |
+| --- | --- |
+| `milestone1/` | Milestone 1 connection tests (`imu_connection_test.py`, `dual_imu_test.py`, `imu_probe.py`) |
+| `milestone4/` | Offline rep-counting plots, results and `validation.md` |
+| `milestone5/` | Screenshots of the live rep panel and replay mode |
+| `milestone6/` | Digital twin screenshots, test results, and the unused upper-arm version |
+| `recordings/` | Example two-sensor CSV recordings (twin test 1 and test 2) |
+| `reports/` | Preliminary update and final paper (PDF, Overleaf source, analysis scripts) |
+
 ## Files
 
 | File | What it does |
@@ -14,6 +33,9 @@ Real-time rehab exercise monitor using two IM948 IMUs on macOS (Python 3.9+).
 | `replay.py` | Milestone 5: plays a recorded CSV back through the app as if the sensors were live (`python3 app.py --replay ...`) |
 | `requirements.txt` | Python packages to install |
 | `Start Rehab Monitor.command` | Double-click launcher for macOS (starts `app.py`) |
+| `digital_twin.py` | Milestone 6: `ElbowMotionTracker` (elbow angle from two quaternions, rep events) and `ArmTwin` (the arm drawing) |
+| `twin_app.py` | Milestone 6: live digital twin window. Reads both sensors, feeds the tracker, shows the arm, angle, reps and an angle plot |
+| `Start Digital Twin.command` | Double-click launcher for macOS (starts `twin_app.py`) |
 
 ## Install (once)
 
@@ -129,3 +151,31 @@ python3 app.py --replay recordings/curl_fast.csv --speed 2
 ```
 
 The recording plays back at its real speed (or `--speed` times faster) through the whole dashboard, using the tare saved in the file. Replaying the 4 Milestone 4 recordings gave exactly the same reps, angles and flags as `offline_analysis.py` (normal 10 with rep 1 partial, slow 10, fast 11 all rushed, partial 10 all partial).
+
+## Elbow digital twin, two sensors (Milestone 6)
+
+The twin is also a panel inside the main Rehab Monitor (`python3 app.py`), between the plots and the rep counter. Press **Calibrate twin (arm straight)** with the arm straight. The panel then shows the arm, the elbow angle and its own rep count. Untick **Digital twin** at the top to hide it. The standalone window below (`twin_app.py`) still works too. Run only one of the two at a time, because both need the same USB ports.
+
+Sensor A goes on the upper arm and sensor B on the forearm. Each sensor's fused quaternion gives its orientation, and the elbow angle is the rotation of the forearm relative to the upper arm, `q_rel = conj(q_upper) ⊗ q_forearm`, measured from a calibrated pose with the arm straight (0°). Because it is relative, it does not matter if the whole body turns or leans.
+
+```
+cd ~/Downloads/rehab_monitor
+python3 twin_app.py
+```
+
+Or double-click `Start Digital Twin.command` (it needs the same one-time `chmod +x` and `xattr -c` steps as the other launcher).
+
+1. Plug in both sensors. The app finds the two ports by itself (A = lower port number). To choose them yourself: `python3 twin_app.py --ports PORT_A PORT_B`.
+2. Straighten the arm, hold still, press **Calibrate (arm straight)**.
+3. Do curls. A rep counts when the elbow bends past the flexion target (default 120°) and then straightens below the extension target (default 20°). Both targets can be changed in the window.
+
+To record, type a label and press **● Record**, then **■ Stop**. Every raw sample from both sensors is saved to `recordings/<date>_<time>_<label>.csv`, the same format as the main monitor. The calibration and every flexion and extension event are saved as `#` lines. Press Calibrate before Record, so the file starts with the calibration and `--replay` can reuse it. If a sensor's cable comes loose, the app shows which sensor was lost and reconnects it when the port comes back.
+
+An earlier try that also moved the upper arm (from sensor A's tilt) and had separate elbow and upper-arm calibration is kept in `milestone6/upper_arm_version/`. It is not used.
+
+Swapping A and B does not change the angle (the rotation from A to B has the same size as from B to A), so it does not matter which cable is in which USB socket.
+
+Without sensors: `python3 twin_app.py --demo` (simulated curls, 0 to 140° every 4 s), or `python3 twin_app.py --replay recordings/X.csv` for a recording that has both sensors.
+
+Limitation: the angle is the total relative rotation, so twisting the forearm (turning the palm) also adds to it. Keep the palm facing the same way during the curl.
+
